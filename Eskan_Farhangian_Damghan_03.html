@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title >Eskan Farhangian Damghan.ir</title>eskanfarhangiandamghan.ir
+<link rel="icon" href="Eskan Icon.png" type="png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker/dist/css/persian-datepicker.min.css">
+<style>
+:root{--gold:#b88a3b;--gold-light:#f7efdf;--ink:#20252d;--muted:#6d7480;--line:#e8eaf0;--surface:#fff;--bg:#f6f7f9;--green:#16845b;--red:#c34444;--orange:#bd781c;--shadow:0 12px 35px rgba(28,36,48,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+button,input,select,textarea{font:inherit}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--ink)}
+.brand-mark{width:43px;height:43px;border-radius:13px;background:var(--gold-light);color:var(--gold);display:grid;place-items:center;font-size:23px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;line-height:1.5}
+.nav-links{display:flex;align-items:center;gap:25px;list-style:none}
+.nav-links button{border:0;background:none;color:#555e69;cursor:pointer;font-size:13px;padding:8px 0}
+.nav-links button:hover,.nav-links button.active{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:9px;padding:11px 20px;cursor:pointer;font-weight:700;font-size:13px;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:white;box-shadow:0 5px 14px #b88a3b33}
+.btn-light{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-outline{border-color:#d8c49e;color:var(--gold);background:#fff}
+.btn-danger{background:#fff0f0;color:var(--red);border-color:#f3d4d4}
+.btn-success{background:#eaf7f1;color:var(--green);border-color:#ccebdd}
+.hero{padding:82px 0 75px;background:radial-gradient(circle at 15% 15%,#f7efdf 0,transparent 30%),linear-gradient(120deg,#fff,#fbfaf7)}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);background:var(--gold-light);border:1px solid #ead9b7;padding:5px 14px;border-radius:30px;font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.55;margin:20px 0 14px;font-weight:800;letter-spacing:-1px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:570px;color:var(--muted);font-size:15px;margin-bottom:25px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{min-height:320px;border-radius:25px;background:linear-gradient(145deg,#eee4d2,#faf8f3);border:1px solid #e8dfd0;display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-visual:before,.hero-visual:after{content:"";position:absolute;border:1px solid #d5c19d;border-radius:50%;width:260px;height:260px}
+.hero-visual:after{width:190px;height:190px}
+.building{font-size:105px;z-index:1;filter:drop-shadow(0 12px 8px #6d573333)}
+.visual-tag{position:absolute;bottom:22px;right:22px;background:#fff;padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;color:var(--muted);z-index:2}
+section{padding:68px 0}
+.section-head{text-align:center;margin-bottom:32px}
+.section-head span{font-size:12px;color:var(--gold);font-weight:700}
+.section-head h2{font-size:27px;margin:5px 0}
+.section-head p{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:-25px;position:relative;z-index:2}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+.stat-icon{width:45px;height:45px;border-radius:12px;background:var(--gold-light);display:grid;place-items:center;font-size:22px}
+.stat strong{font-size:22px;display:block;line-height:1.4}
+.stat small{color:var(--muted);font-size:11px}
+.rooms-section{padding-top:55px}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.room-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #1c24300a;transition:.2s}
+.room-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.room-photo{height:160px;background:linear-gradient(135deg,#eee5d7,#d8c7aa);display:grid;place-items:center;font-size:55px;color:#8f7447}
+.room-body{padding:17px}
+.room-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.room-top h3{font-size:16px}
+.status{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:3px 10px;font-size:10px;font-weight:700;white-space:nowrap}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.available{background:#eaf7f1;color:var(--green)}
+.booked{background:#fff0f0;color:var(--red)}
+.pending{background:#fff5e8;color:var(--orange)}
+.room-body p{color:var(--muted);font-size:12px;margin:9px 0 14px}
+.room-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:13px}
+.room-body .btn{width:100%}
+.band{background:#fff;border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.about-copy h2{font-size:26px;margin-bottom:12px}
+.about-copy p{color:var(--muted);font-size:14px;margin:10px 0}
+.about-panel{background:var(--gold-light);border:1px solid #ead9b7;border-radius:18px;padding:30px;text-align:center}
+.about-panel strong{font-size:60px;color:var(--gold);display:block;line-height:1.4}
+.about-panel span{font-size:13px;color:#79623b}
+.page{display:none;min-height:70vh;padding:48px 0 75px}
+.page.active{display:block}
+.page-title{margin-bottom:25px}
+.page-title h1{font-size:27px}
+.page-title p{color:var(--muted);font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:var(--shadow)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#4f5864}
+.field input,.field select,.field textarea,.review-form input,.review-form textarea{width:100%;border:1px solid #dfe3e9;border-radius:8px;background:#fff;padding:11px 12px;outline:none;color:var(--ink);font-size:13px}
+.field input:focus,.field select:focus,.field textarea:focus,.review-form input:focus,.review-form textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b88a3b17}
+.full{grid-column:1/-1}
+.notice{background:#fbf7ef;border:1px solid #eee0c5;border-right:3px solid var(--gold);padding:13px 15px;border-radius:8px;color:#6d5835;font-size:12px;margin:18px 0}
+.form-actions{margin-top:18px;display:flex;justify-content:flex-start}
+.message{display:none;margin-top:15px;padding:11px 14px;border-radius:8px;font-size:12px}
+.message.show{display:block}.message.ok{background:#eaf7f1;color:var(--green)}.message.err{background:#fff0f0;color:var(--red)}
+.review-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px}
+.review-form{display:grid;gap:12px}
+.review-list{display:grid;gap:12px}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.review-item strong{font-size:13px}.review-item p{font-size:13px;color:var(--muted);margin-top:6px}
+.admin-login{max-width:430px;margin:30px auto}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px;flex-wrap:wrap}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}
+.admin-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.admin-stat strong{font-size:24px;display:block}
+.admin-stat span{font-size:11px;color:var(--muted)}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:13px}
+table{width:100%;border-collapse:collapse;min-width:760px;text-align:right}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}
+th{background:#faf9f6;color:#6d7480;font-weight:700}
+td .btn{padding:6px 10px;font-size:11px;margin:2px}
+.empty{text-align:center;color:var(--muted);padding:30px;font-size:13px}
+.admin-room-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:15px}
+.admin-room{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;background:#fff}
+.admin-room b{display:block;font-size:13px;margin-bottom:6px}
+.admin-room small{font-size:10px}
+footer{background:#20252d;color:#fff;padding:30px 0;text-align:center}
+footer strong{color:#d7b777}footer p{font-size:11px;color:#b8bec7;margin-top:5px}
+.toast{position:fixed;bottom:20px;left:20px;z-index:50;background:#20252d;color:white;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);display:none;font-size:12px}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.hero-visual{min-height:230px}.room-grid{grid-template-columns:repeat(2,1fr)}.about-grid,.review-layout{grid-template-columns:1fr}.admin-room-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.navbar{padding:12px 0;flex-wrap:wrap}.brand{margin:auto}.nav-links{order:3;width:100%;justify-content:center;gap:15px;flex-wrap:wrap}.nav-links button{font-size:11px}.navbar>.btn{display:none}.hero{padding:55px 0}.stats{grid-template-columns:1fr;margin-top:15px}.room-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.admin-stats{grid-template-columns:1fr}.admin-room-grid{grid-template-columns:repeat(2,1fr)}section{padding:48px 0}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container navbar">
+  <a class="brand" href="#home" onclick="showPage('home')"><span class="brand-mark">⌂</span><span>مرکز آموزشی رفاهی فرهنگیان شهرستان دامغان<small>سامانه مدیریت و رزرو اتاق</small></span></a>
+  <ul class="nav-links">
+   <li><button class="active" data-page="home" onclick="showPage('home')">صفحه اصلی</button></li>
+   <li><button data-page="home" onclick="showPage('home');document.getElementById('rooms').scrollIntoView()">اتاق‌ها</button></li>
+   <li><button data-page="booking" onclick="showPage('booking')">رزرو اتاق</button></li>
+   <li><button data-page="reviews" onclick="showPage('reviews')">دیدگاه‌ها</button></li>
+   <li><button data-page="admin" onclick="showPage('admin')">مدیریت</button></li>
+  </ul>
+  <button class="btn btn-gold" onclick="showPage('booking')">ثبت درخواست رزرو</button>
+ </div>
+</header>
+
+<main>
+<div id="home" class="page active" style="padding:0">
+ <section class="hero">
+  <div class="container hero-inner">
+   <div>
+    <span class="eyebrow">✦ سامانه رسمی درخواست رزرو</span>
+    <h1>اقامتی آرام،<br><span>برنامه‌ریزی آسان</span> و مطمئن</h1>
+    <p>اتاق مورد نظر خود را از میان اتاق‌های مجموعه انتخاب کنید و درخواست رزرو را به‌صورت آنلاین ثبت نمایید. تأیید نهایی پس از بررسی مدیریت انجام می‌شود.</p>
+    <div class="hero-actions"><button class="btn btn-gold" onclick="showPage('booking')">درخواست رزرو اتاق ←</button><a class="btn btn-light" href="#rooms">مشاهده اتاق‌ها</a></div>
+   </div>
+   <div class="hero-visual"><div class="building"><img src="background.webp" alt="تصویر مجموعه"></div><div class="visual-tag">مرکز آموزشی رفاهی فرهنگیان شهرستان دامغان</div></div>
+  </div>
+ </section>
+ <div class="container"><div class="stats">
+  <div class="stat"><div class="stat-icon">🛏️</div><div><strong>۱۰</strong><small>اتاق در مجموعه</small></div></div>
+  <div class="stat"><div class="stat-icon">✓</div><div><strong>آنلاین</strong><small>ثبت درخواست رزرو</small></div></div>
+  <div class="stat"><div class="stat-icon">🤝</div><div><strong>حضوری</strong><small>پرداخت پس از تأیید</small></div></div>
+ </div></div>
+ <section class="rooms-section" id="rooms"><div class="container">
+  <div class="section-head"><span>انتخاب محل اقامت</span><h2>اتاق‌های مجموعه</h2><p>وضعیت اتاق‌ها را مشاهده و برای رزرو اقدام کنید.</p></div>
+  <div class="room-grid" id="homeRooms"></div>
+ </div></section>
+ <section class="band"><div class="container about-grid">
+  <div class="about-copy"><span class="eyebrow">درباره مجموعه</span><h2>فضایی مناسب برای اقامت و آرامش</h2>
+   <p>این مجموعه با هدف فراهم‌کردن محیطی مناسب و آرام برای مراجعه‌کنندگان، امکان انتخاب و درخواست رزرو اتاق را فراهم کرده است.</p>
+   <p>تمامی درخواست‌ها پس از بررسی و هماهنگی با مسئول مجموعه تأیید می‌شوند. پرداخت هزینه رزرو فقط به‌صورت حضوری در محل مجموعه انجام خواهد شد.</p>
+   <button class="btn btn-outline" onclick="showPage('booking')">ثبت درخواست</button>
+  </div>
+  <div class="about-panel"><strong>۱۰</strong><span>اتاق قابل درخواست در مجموعه</span></div>
+ </div></section>
+ <section><div class="container"><div class="section-head"><span>راهنمای استفاده</span><h2>مراحل رزرو اتاق</h2></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-icon">۱</div><div><strong style="font-size:15px">انتخاب اتاق</strong><small>مشاهده وضعیت و انتخاب اتاق</small></div></div>
+   <div class="stat"><div class="stat-icon">۲</div><div><strong style="font-size:15px">ثبت درخواست</strong><small>تکمیل فرم و تاریخ اقامت</small></div></div>
+   <div class="stat"><div class="stat-icon">۳</div><div><strong style="font-size:15px">بررسی مدیریت</strong><small>بعد از بررسی مدیریت با شما تماس گرفته می‌شود</small></div></div>
+  </div>
+ </div></section>
+</div>
+
+<section id="booking" class="page">
+ <div class="container">
+  <div class="page-title"><span class="eyebrow">درخواست اقامت</span><h1>فرم درخواست رزرو اتاق</h1><p>اطلاعات زیر را با دقت تکمیل کنید. ثبت فرم به معنی تأیید قطعی رزرو نیست.</p></div>
+  <div class="panel">
+   <form id="bookingForm">
+    <div class="form-grid">
+     <div class="field"><label>نام و نام خانوادگی *</label><input name="name" required placeholder="نام کامل شما"></div>
+     <div class="field"><label>شماره تماس *</label><input name="phone" type="tel" required placeholder="09xxxxxxxxx" pattern="09[0-9]{9}"></div>
+     <div class="field"><label>انتخاب اتاق *</label><select name="room" id="bookingRoom" required><option value="">انتخاب اتاق</option></select></div>
+     <div class="field"><label>تعداد نفرات *</label><select name="people" required><option value="">انتخاب کنید</option><option>۱ نفر</option><option>۲ نفر</option><option>۳ نفر</option><option>۴ نفر</option></select></div>
+     <div class="field"><label>تاریخ ورود *</label><input name="checkin" type="text" class="jalali-date" inputmode="numeric" autocomplete="off" placeholder="۱۴۰۵/۰۱/۰۱" required></div>
+     <div class="field"><label>تاریخ خروج *</label><input name="checkout" type="text" class="jalali-date" inputmode="numeric" autocomplete="off" placeholder="۱۴۰۵/۰۱/۰۱" required></div>
+     <div class="field full"><label>توضیحات بیشتر</label><textarea name="note" rows="3" placeholder="در صورت نیاز توضیحات خود را بنویسید"></textarea></div>
+    </div>
+    <div class="notice">🔒 پرداخت اینترنتی در این سامانه انجام نمی‌شود. پس از بررسی و تأیید درخواست، هماهنگی و پرداخت هزینه به‌صورت حضوری خواهد بود.</div>
+    <div class="form-actions"><button class="btn btn-gold" type="submit">ثبت درخواست رزرو</button></div>
+    <div id="bookingMessage" class="message"></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section id="reviews" class="page">
+ <div class="container">
+  <div class="page-title"><span class="eyebrow">تجربه مراجعه‌کنندگان</span><h1>دیدگاه کاربران</h1><p>نظرها و پیشنهادهای خود را با ما و دیگر مراجعه‌کنندگان به اشتراک بگذارید.</p></div>
+  <div class="review-layout">
+   <div class="panel"><h3 style="margin-bottom:14px">ثبت دیدگاه جدید</h3>
+    <form id="reviewForm" class="review-form"><input name="reviewer" required placeholder="نام شما"><textarea name="reviewText" rows="5" required placeholder="دیدگاه خود را بنویسید..."></textarea><button class="btn btn-gold" type="submit">ارسال دیدگاه</button><div id="reviewMessage" class="message"></div></form>
+   </div>
+   <div><h3 style="margin:0 0 12px">دیدگاه‌های ثبت‌شده</h3><div id="reviewList" class="review-list"></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="admin" class="page">
+ <div class="container">
+  <div class="page-title"><span class="eyebrow">مدیریت سامانه</span><h1>پنل مدیریت رزروها</h1><p>درخواست‌ها را بررسی کنید و وضعیت اتاق‌ها را مدیریت نمایید.</p></div>
+  <div id="adminLogin" class="panel admin-login">
+   <h3 style="margin-bottom:5px">ورود مدیر</h3><p style="font-size:12px;color:var(--muted);margin-bottom:15px">برای مشاهده درخواست‌ها، رمز مدیریت را وارد کنید.</p>
+   <form id="loginForm" class="review-form"><input id="adminPassword" type="password" placeholder="رمز عبور مدیر" required><button class="btn btn-gold" type="submit">ورود به پنل</button><div id="loginMessage" class="message"></div></form>
+  </div>
+  <div id="adminDashboard" style="display:none">
+   <div class="admin-head"><h2 style="font-size:19px">خلاصه وضعیت سامانه</h2><button class="btn btn-light" onclick="logoutAdmin()">خروج از پنل</button></div>
+   <div class="admin-stats">
+    <div class="admin-stat"><strong id="countPending">۰</strong><span>در انتظار بررسی</span></div>
+    <div class="admin-stat"><strong id="countApproved">۰</strong><span>رزروهای تأییدشده</span></div>
+    <div class="admin-stat"><strong id="countAvailable">۱۰</strong><span>اتاق‌های بدون رزرو فعال</span></div>
+   </div>
+   <h3 style="font-size:16px;margin:22px 0 10px">درخواست‌های رزرو</h3>
+   <div class="table-wrap"><table><thead><tr><th>متقاضی</th><th>تماس</th><th>اتاق</th><th>تاریخ ورود</th><th>تاریخ خروج</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="requestRows"></tbody></table></div>
+   <h3 style="font-size:16px;margin:25px 0 10px">ثبت اشغال دستی اتاق</h3>
+   <div class="panel" style="margin-bottom:18px">
+    <p style="font-size:12px;color:var(--muted);margin-bottom:13px">برای مراجعه‌کنندگان حضوری، اتاق را برای بازه زمانی موردنظر به‌صورت دستی اشغال کنید.</p>
+    <form id="manualForm" class="form-grid">
+     <div class="field"><label>انتخاب اتاق *</label><select name="room" id="manualRoom" required></select></div>
+     <div class="field"><label>نام مراجعه‌کننده (اختیاری)</label><input name="guest" placeholder="نام یا توضیح کوتاه"></div>
+     <div class="field"><label>تاریخ ورود *</label><input name="checkin" type="text" class="jalali-date" inputmode="numeric" autocomplete="off" placeholder="۱۴۰۵/۰۱/۰۱" required></div>
+     <div class="field"><label>تاریخ خروج *</label><input name="checkout" type="text" class="jalali-date" inputmode="numeric" autocomplete="off" placeholder="۱۴۰۵/۰۱/۰۱" required></div>
+     <div class="field full"><button class="btn btn-gold" type="submit">ثبت اشغال اتاق</button><div id="manualMessage" class="message"></div></div>
+    </form>
+   </div>
+   <h3 style="font-size:16px;margin:25px 0 10px">وضعیت اتاق‌ها</h3>
+   <div id="adminRooms" class="admin-room-grid"></div>
+   <h3 style="font-size:16px;margin:25px 0 10px">اشغال‌های دستی ثبت‌شده</h3>
+   <div class="table-wrap"><table><thead><tr><th>اتاق</th><th>نام / توضیح</th><th>تاریخ ورود</th><th>تاریخ خروج</th><th>عملیات</th></tr></thead><tbody id="manualRows"></tbody></table></div>
+   <h3 style="font-size:16px;margin:28px 0 10px">مدیریت دیدگاه‌ها</h3>
+   <p style="font-size:12px;color:var(--muted);margin-bottom:10px">دیدگاه‌های نامناسب یا دارای توهین را می‌توانید حذف کنید.</p>
+   <div class="table-wrap"><table><thead><tr><th>نام</th><th>متن دیدگاه</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="adminReviewRows"></tbody></table></div>
+   <p style="font-size:11px;color:var(--muted);margin-top:15px">وضعیت اتاق‌ها بر اساس درخواست‌های تأییدشده و اشغال‌های دستی محاسبه می‌شود.</p>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="band"><div class="container">
+ <div class="section-head"><span>راه‌های ارتباطی</span><h2>اطلاعات تماس مجموعه</h2></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-icon">📍</div><div><strong style="font-size:14px">نشانی مجموعه</strong><small>استان سمنان، دامغان، بلوار مفتح، روبروی تأمین اجتماعی</small></div></div>
+  <div class="stat"><div class="stat-icon">☎</div><div><strong style="font-size:14px">شماره تماس</strong><small>۱۹۵۲ ۳۵۲۴ ۰۲۳ | ۳۳۲۰ ۶۳۱ ۰۹۱۲</small></div></div>
+  <div class="stat"><div class="stat-icon">◷</div><div><strong style="font-size:14px">ساعات پاسخگویی</strong><small>از ساعت ۸ الی ۲۴ </small></div></div>
+ </div>
+</div></section>
+</main>
+<footer><div class="container"><strong>مدیریت آموزش و پرورش شهرستان دامغان</strong><p>©️تمامی حقوق این سایت برای مدیریت آموزش و پرورش شهرستان دامغان محفوظ است</p></div></footer>
+<div id="toast" class="toast"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/persian-date/dist/persian-date.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/persian-datepicker/dist/js/persian-datepicker.min.js"></script>
+<style>
+.datepicker-plot-area {
+  direction: rtl !important;
+  width: 280px !important;
+  min-width: 280px !important;
+  font-family: Vazirmatn, Tahoma, sans-serif !important;
+}
+.datepicker-plot-area,
+.datepicker-plot-area * {
+  box-sizing: border-box !important;
+  font-family: Vazirmatn, Tahoma, sans-serif !important;
+}
+.datepicker-plot-area .datepicker-day-view,
+.datepicker-plot-area .datepicker-day-view .table-days {
+  width: 100% !important;
+  min-width: 100% !important;
+}
+.datepicker-plot-area .datepicker-day-view .table-days {
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+  direction: rtl !important;
+}
+.datepicker-plot-area .datepicker-day-view .table-days tr {
+  display: table-row !important;
+}
+.datepicker-plot-area .datepicker-day-view .table-days th,
+.datepicker-plot-area .datepicker-day-view .table-days td {
+  display: table-cell !important;
+  width: 14.2857% !important;
+  min-width: 0 !important;
+  height: 36px !important;
+  padding: 2px 0 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+.datepicker-plot-area .datepicker-day-view .table-days td span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  line-height: 30px !important;
+  color: #20252d !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.datepicker-plot-area .datepicker-day-view .table-days td.disabled span {
+  color: #b8bec7 !important;
+}
+.datepicker-plot-area .datepicker-navigator,
+.datepicker-plot-area .datepicker-navigator * {
+  font-family: Vazirmatn, Tahoma, sans-serif !important;
+}
+.datepicker-plot-area .datepicker-footer {
+  display: none !important;
+}
+</style>
+<script>
+$(function(){
+ $('.jalali-date').persianDatepicker({
+  format: 'YYYY/MM/DD',
+  calendarType: 'persian',
+  initialValueType: 'persian',
+  persianDigit: true,
+  autoClose: true,
+  initialValue: false,
+  observer: true,
+  calendar: { persian: { locale: 'fa' } }
+ });
+});
+</script>
+
+<script>
+const STORAGE={bookings:'cultural_center_bookings_v1',reviews:'cultural_center_reviews_v1',manual:'cultural_center_manual_occupancy_v1'};
+const ADMIN_PASSWORD='ghadrdan';
+const roomNames=Array.from({length:10},(_,i)=>`اتاق شماره ${new Intl.NumberFormat('fa-IR').format(i+1)}`);
+let adminLoggedIn=false;
+const read=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}};
+const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const fa=(n)=>new Intl.NumberFormat('fa-IR').format(n);
+function jalaliToGregorian(value){
+ const normalized=String(value||'').trim()
+  .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+  .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ const match=normalized.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+ if(!match)return '';
+ const year=Number(match[1]), month=Number(match[2]), day=Number(match[3]);
+ if(month<1||month>12||day<1||day>31)return '';
+ const converted=new persianDate([year,month-1,day]).toCalendar('gregorian');
+ return converted.format('YYYY-MM-DD');
+}
+function displayDate(value){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value||'')))return value||'';
+ const [year,month,day]=value.split('-').map(Number);
+ return new persianDate(new Date(year,month-1,day,12)).toCalendar('persian').format('YYYY/MM/DD');
+}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id);if(page)page.classList.add('active');
+ document.querySelectorAll('.nav-links button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='admin')renderAdmin();if(id==='reviews')renderReviews();if(id==='home')renderRooms();
+}
+function datesOverlap(aStart,aEnd,bStart,bEnd){return aStart<bEnd&&bStart<aEnd}
+function roomState(room,from=null,to=null){
+ const bookings=read(STORAGE.bookings).filter(b=>b.room===room&&b.status==='approved');
+ const pending=read(STORAGE.bookings).filter(b=>b.room===room&&b.status==='pending');
+ const manual=read(STORAGE.manual).filter(b=>b.room===room);
+ const now=new Date();
+ const today=from||`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+ const end=to||'9999-12-31';
+ const overlaps=(b)=>/^\\d{4}-\\d{2}-\\d{2}$/.test(String(b.checkin||''))&&/^\\d{4}-\\d{2}-\\d{2}$/.test(String(b.checkout||''))&&datesOverlap(b.checkin,b.checkout,today,end);
+ if(bookings.some(overlaps)||manual.some(overlaps))return 'booked';
+ if(pending.some(overlaps))return 'pending';
+ return 'available';
+}
+function statusHtml(state){const map={available:['خالی','available'],booked:['رزرو شده','booked'],pending:['در انتظار تأیید','pending']};return `<span class="status ${map[state][1]}">${map[state][0]}</span>`}
+function renderRooms(){
+ const host=document.getElementById('homeRooms');if(!host)return;
+ host.innerHTML=roomNames.map((room,i)=>{const state=roomState(room);return `<article class="room-card"><div class="room-photo">🛏️</div><div class="room-body"><div class="room-top"><h3>${room}</h3>${statusHtml(state)}</div><p>برای اطلاع از امکانات و شرایط اتاق با مجموعه تماس بگیرید.</p><div class="room-meta"><span>ظرفیت: تا ۴ نفر</span><span>کد ${fa(i+1).padStart(2,'۰')}</span></div><button class="btn btn-outline" onclick="chooseRoom(${i+1})">درخواست رزرو</button></div></article>`}).join('');
+ const select=document.getElementById('bookingRoom');if(select){const old=select.value;select.innerHTML='<option value="">انتخاب اتاق</option>'+roomNames.map(r=>`<option>${r}</option>`).join('');select.value=old}
+}
+function chooseRoom(n){showPage('booking');document.getElementById('bookingRoom').value=roomNames[n-1]}
+function showMessage(id,text,type='ok'){const el=document.getElementById(id);el.textContent=text;el.className=`message show ${type}`}
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();const f=new FormData(e.target);const checkin=jalaliToGregorian(f.get('checkin')),checkout=jalaliToGregorian(f.get('checkout'));
+ if(!checkin||!checkout){showMessage('bookingMessage','لطفاً تاریخ ورود و خروج را از تقویم شمسی انتخاب کنید.','err');return}
+ if(checkout<=checkin){showMessage('bookingMessage','تاریخ خروج باید بعد از تاریخ ورود باشد.','err');return}
+ const room=f.get('room');
+ const conflict=read(STORAGE.bookings).some(b=>b.room===room&&b.status!=='rejected'&&datesOverlap(b.checkin,b.checkout,checkin,checkout))||read(STORAGE.manual).some(b=>b.room===room&&datesOverlap(b.checkin,b.checkout,checkin,checkout));
+ if(conflict){showMessage('bookingMessage','برای این اتاق در بازه انتخابی درخواست یا رزرو دیگری ثبت شده است. لطفاً اتاق یا تاریخ دیگری انتخاب کنید.','err');return}
+ const booking={id:Date.now().toString(),name:f.get('name'),phone:f.get('phone'),room,people:f.get('people'),checkin,checkout,note:f.get('note'),status:'pending',created:new Date().toISOString()};
+ const all=read(STORAGE.bookings);all.push(booking);write(STORAGE.bookings,all);
+ e.target.reset();showMessage('bookingMessage','درخواست شما با موفقیت ثبت شد و برای بررسی مدیریت ارسال شد.','ok');renderRooms();
+});
+document.getElementById('reviewForm').addEventListener('submit',e=>{
+ e.preventDefault();const f=new FormData(e.target);const reviews=read(STORAGE.reviews);
+ reviews.unshift({name:f.get('reviewer'),text:f.get('reviewText'),date:new Date().toLocaleDateString('fa-IR')});write(STORAGE.reviews,reviews);e.target.reset();
+ showMessage('reviewMessage','دیدگاه شما ثبت شد. سپاس از همراهی شما.');renderReviews();
+});
+function renderReviews(){
+ const list=read(STORAGE.reviews);const host=document.getElementById('reviewList');
+ host.innerHTML=list.length?list.map(r=>`<article class="review-item"><strong>✦ ${escapeHtml(r.name)}</strong><span style="float:left;color:#9299a3;font-size:10px">${escapeHtml(r.date||'')}</span><p>${escapeHtml(r.text)}</p></article>`).join(''):'<div class="panel empty">هنوز دیدگاهی ثبت نشده است. اولین نفری باشید که نظر خود را ثبت می‌کنید.</div>';
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();if(document.getElementById('adminPassword').value===ADMIN_PASSWORD){adminLoggedIn=true;document.getElementById('adminLogin').style.display='none';document.getElementById('adminDashboard').style.display='block';renderAdmin()}else showMessage('loginMessage','رمز عبور واردشده صحیح نیست.','err');
+});
+function logoutAdmin(){adminLoggedIn=false;document.getElementById('adminDashboard').style.display='none';document.getElementById('adminLogin').style.display='block';document.getElementById('adminPassword').value=''}
+function updateBooking(id,status){
+ const all=read(STORAGE.bookings);const item=all.find(b=>b.id===id);if(!item)return;
+ if(status==='approved'){
+  const conflict=all.some(b=>b.id!==id&&b.room===item.room&&b.status==='approved'&&datesOverlap(b.checkin,b.checkout,item.checkin,item.checkout))||read(STORAGE.manual).some(b=>b.room===item.room&&datesOverlap(b.checkin,b.checkout,item.checkin,item.checkout));
+  if(conflict){alert('این اتاق در این بازه رزرو یا به‌صورت دستی اشغال شده است.');return}
+ }
+ item.status=status;write(STORAGE.bookings,all);renderAdmin();renderRooms();
+}
+function deleteBooking(id){
+ const all=read(STORAGE.bookings);
+ const item=all.find(b=>b.id===id);
+ if(!item)return;
+ if(!confirm('این درخواست رزرو به‌طور کامل حذف شود؟'))return;
+ write(STORAGE.bookings,all.filter(b=>b.id!==id));
+ renderAdmin();
+ renderRooms();
+}
+document.getElementById('manualForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!adminLoggedIn)return;
+ const f=new FormData(e.target),room=f.get('room'),checkin=jalaliToGregorian(f.get('checkin')),checkout=jalaliToGregorian(f.get('checkout'));
+ if(!checkin||!checkout){showMessage('manualMessage','لطفاً تاریخ ورود و خروج را از تقویم شمسی انتخاب کنید.','err');return}
+ if(checkout<=checkin){showMessage('manualMessage','تاریخ خروج باید بعد از تاریخ ورود باشد.','err');return}
+ const bookingConflict=read(STORAGE.bookings).some(b=>b.room===room&&b.status!=='rejected'&&datesOverlap(b.checkin,b.checkout,checkin,checkout));
+ const manualConflict=read(STORAGE.manual).some(b=>b.room===room&&datesOverlap(b.checkin,b.checkout,checkin,checkout));
+ if(bookingConflict||manualConflict){showMessage('manualMessage','این اتاق در بازه انتخابی درخواست یا اشغال دیگری دارد.','err');return}
+ const all=read(STORAGE.manual);all.push({id:Date.now().toString(),room,guest:f.get('guest'),checkin,checkout,created:new Date().toISOString()});write(STORAGE.manual,all);
+ e.target.reset();showMessage('manualMessage','اشغال دستی اتاق با موفقیت ثبت شد.');renderAdmin();renderRooms();
+});
+function removeManual(id){
+ if(!confirm('اشغال دستی این اتاق حذف و اتاق آزاد شود؟'))return;
+ write(STORAGE.manual,read(STORAGE.manual).filter(x=>x.id!==id));renderAdmin();renderRooms();
+}
+function deleteReview(index){
+ const reviews=read(STORAGE.reviews);
+ if(!reviews[index])return;
+ if(!confirm('از حذف این دیدگاه مطمئن هستید؟'))return;
+ reviews.splice(index,1);write(STORAGE.reviews,reviews);renderAdmin();renderReviews();
+}
+function renderAdmin(){
+ if(!adminLoggedIn)return;
+ const bookings=read(STORAGE.bookings),pending=bookings.filter(b=>b.status==='pending'),approved=bookings.filter(b=>b.status==='approved');
+ document.getElementById('countPending').textContent=fa(pending.length);document.getElementById('countApproved').textContent=fa(approved.length);
+ const today=new Date().toISOString().slice(0,10),tomorrow=new Date(Date.now()+86400000).toISOString().slice(0,10);
+ const activeRooms=new Set([...approved,...read(STORAGE.manual)].filter(b=>datesOverlap(b.checkin,b.checkout,today,tomorrow)).map(b=>b.room));
+ document.getElementById('countAvailable').textContent=fa(10-activeRooms.size);
+ const rows=document.getElementById('requestRows');
+ rows.innerHTML=bookings.length?bookings.slice().reverse().map(b=>`<tr><td>${escapeHtml(b.name)}</td><td>${escapeHtml(b.phone)}</td><td>${escapeHtml(b.room)}</td><td>${escapeHtml(displayDate(b.checkin))}</td><td>${escapeHtml(displayDate(b.checkout))}</td><td>${statusHtml(b.status==='approved'?'booked':b.status==='rejected'?'available':'pending').replace(b.status==='approved'?'رزرو شده':b.status==='rejected'?'خالی':'در انتظار تأیید',b.status==='approved'?'تأیید شده':b.status==='rejected'?'رد شده':'در انتظار')}</td><td>${b.status==='pending'?`<button class="btn btn-success" onclick="updateBooking('${b.id}','approved')">تأیید</button><button class="btn btn-danger" onclick="updateBooking('${b.id}','rejected')">رد درخواست</button>`:`<button class="btn btn-light" onclick="updateBooking('${b.id}','rejected')">آزاد کردن</button>`}<button class="btn btn-danger" onclick="deleteBooking('${b.id}')">حذف</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">هنوز درخواستی ثبت نشده است.</td></tr>';
+ document.getElementById('adminRooms').innerHTML=roomNames.map(r=>{const s=roomState(r);return `<div class="admin-room"><b>${r}</b>${statusHtml(s)}</div>`}).join('');
+ const manual=read(STORAGE.manual);
+ document.getElementById('manualRoom').innerHTML=roomNames.map(r=>`<option>${r}</option>`).join('');
+ document.getElementById('manualRows').innerHTML=manual.length?manual.slice().reverse().map(b=>`<tr><td>${escapeHtml(b.room)}</td><td>${escapeHtml(b.guest||'مراجعه حضوری')}</td><td>${escapeHtml(displayDate(b.checkin))}</td><td>${escapeHtml(displayDate(b.checkout))}</td><td><button class="btn btn-danger" onclick="removeManual('${b.id}')">حذف و آزادسازی</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">اشغال دستی ثبت نشده است.</td></tr>';
+ const reviews=read(STORAGE.reviews);
+ document.getElementById('adminReviewRows').innerHTML=reviews.length?reviews.map((r,i)=>`<tr><td>${escapeHtml(r.name)}</td><td style="max-width:380px;white-space:normal">${escapeHtml(r.text)}</td><td>${escapeHtml(r.date||'')}</td><td><button class="btn btn-danger" onclick="deleteReview(${i})">حذف دیدگاه</button></td></tr>`).join(''):'<tr><td colspan="4" class="empty">دیدگاهی برای مدیریت وجود ندارد.</td></tr>';
+}
+renderRooms();renderReviews();
+</script>
+</body>
+</html>
